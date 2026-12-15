@@ -11,7 +11,7 @@ code, the Dockerfile, GitHub Actions, tests and documentation.
 
 ## 1. Language, runtime & core principles
 
-- **Language: Go 1.26**; do not lower the Go version in `go.mod`, the Dockerfile
+- **Language: Go 1.27**; do not lower the Go version in `go.mod`, the Dockerfile
   or the workflows.
 - **Module path:** `github.com/daknoblo/ai-ui`.
 - **All code comments, documentation, error strings and log messages are in
@@ -90,7 +90,7 @@ ai-ui does not use a project specific env prefix. The relevant variables are:
 
 ## 5. Docker
 
-- Multi-stage Dockerfile with `golang:1.26-alpine` as the builder.
+- Multi-stage Dockerfile with `golang:1.27-alpine` as the builder.
 - Multi-arch via cross compilation using `--platform=$BUILDPLATFORM`, `TARGETOS`
   and `TARGETARCH`; set `CGO_ENABLED=0`.
 - Runtime base: `gcr.io/distroless/static-debian12:nonroot`.
@@ -118,7 +118,7 @@ ai-ui does not use a project specific env prefix. The relevant variables are:
 - Workflows target `main` only (no `develop` branch). Every push to `main`
   builds and publishes an image.
 - Exactly these workflows belong under `.github/workflows/`:
-  - `ci.yml`: gofmt check, `go vet ./...`, `golangci-lint` v2.12.2 via
+  - `ci.yml`: gofmt check, `go vet ./...`, `golangci-lint` v2.16.0 via
     `golangci/golangci-lint-action@v9`, `govulncheck`, `go test -race ./...`,
     `CGO_ENABLED=0 go build ./...`.
   - `release.yml`: multi-arch Docker Buildx, GHCR push, SBOM, provenance,

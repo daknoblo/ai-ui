@@ -122,7 +122,7 @@ All screenshots are generated automatically from the demo instance
 
 ## Architecture
 
-- **Go 1.26** + `chi` router, `html/template` + **HTMX** (server rendered)
+- **Go 1.27** + `chi` router, `html/template` + **HTMX** (server rendered)
 - **SQLite** (`modernc.org/sqlite`, CGO free) for chats, messages, documents
   and embeddings
 - **goldmark** for Markdown rendering (raw HTML is escaped, never rendered)

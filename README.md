@@ -11,14 +11,12 @@ A small, self-hosted ChatGPT-like web interface written in Go with document
 context (RAG), connected to Azure OpenAI-compatible deployments, with an
 optional identity-backed Microsoft Foundry deployment inventory.
 
-**Current release: 1.7.0.** Settings combines deployment selection and catalog
-details into one card per resource/deployment. Changes save automatically with
-a green confirmation or persistent red error overlay. Language comes first;
-checks share one compact style with the last-check time at the top right.
-Existing selections remain unchanged until edited, and embedding rebuilds
-still require explicit consent.
-See the [release notes](https://github.com/daknoblo/ai-ui/releases/tag/v1.7.0)
-and [upgrade checklist](#upgrading-to-170).
+**Current release: 1.7.1.** GPT-6.3 Astra is selectable for Vision/OCR even when
+Azure omits image-input capability metadata. Tool calls use Responses and its
+reasoning choices exclude unsupported none/minimal values. Existing selections,
+regional deployments and Document Intelligence configuration remain unchanged.
+See the [release notes](https://github.com/daknoblo/ai-ui/releases/tag/v1.7.1)
+and [upgrade checklist](#upgrading-to-171).
 
 **Website with the full screenshot gallery:**
 <https://daknoblo.github.io/ai-ui/>
@@ -380,12 +378,12 @@ and Cohere embedding request formats need separate adapters and are not
 selectable in Foundry mode. New chat model names can use recognized Azure
 chat/vision capability metadata when their model format is already supported.
 Known model profiles cover deployments that omit those hints, including
-GPT-5.6, GPT-6 Astra, GPT-6.2 Astra, GPT-chat-latest and Grok 4.3. Unsupported protocols,
+GPT-5.6, GPT-6 Astra, GPT-6.2/6.3 Astra, GPT-chat-latest and Grok 4.3. Unsupported protocols,
 Responses-only models and batch deployments remain excluded.
 
 Automatic image requests use a function tool routed through the enabled image
 generation/edit pool (or the legacy configured deployment), not a model chosen
-by the chat response. GPT-6 Astra, GPT-6.2 Astra and GPT-5.5/5.6
+by the chat response. GPT-6 Astra, GPT-6.2/6.3 Astra and GPT-5.5/5.6
 use the Responses API for tool-enabled turns; requests are stateless
 (`store=false`), and encrypted reasoning items are retained only within the
 current tool loop. Other supported chat models use Chat Completions tools.
@@ -1066,11 +1064,22 @@ labels are included but commented out. The project is designed for exactly one
 container - how many instances of it you run is up to you (e.g. several services
 in a single stack). The image is built and published to
 `ghcr.io/daknoblo/ai-ui` by GitHub Actions. Main builds update `latest` and
-`stable`; version releases publish tags such as `1.7.0` and `1.7` and also
+`stable`; version releases publish tags such as `1.7.1` and `1.7` and also
 advance `latest`. Use an exact version or digest for controlled upgrades.
 The image tag carries no `v` prefix even though the git tag does.
 
-### Upgrading to 1.7.0
+### Upgrading to 1.7.1
+
+Version **1.7.1** recognizes `gpt-6.3-astra` (version `2026-12-11`) for Chat
+and Vision/OCR even when ARM advertises only chat support. Explicit negative
+vision metadata is still respected. Tool requests use Responses; supported
+reasoning controls are auto, low, medium, high and xhigh.
+After updating and reloading the browser, refresh deployments and enable
+**Vision/OCR** on the Astra 6.3 card, then wait for autosave. Chat and vision
+selections remain independent; existing chat pins are retained.
+This does not replace the separate Document Intelligence PDF extraction
+service and does not require an embedding reindex or database migration.
+No deployment or regional selection is changed automatically.
 
 Version **1.7.0** introduces automatic saving in Settings. After upgrading,
 fully reload the browser. There is no Save button: changing a field or an
@@ -1150,7 +1159,7 @@ update the image and fully reload the browser. For older installations, the
 group and generation-link migrations introduced in the 1.2 series run
 automatically. The compatibility notes below also apply to those upgrades.
 The `1.2`, `1.3`, `1.4`, `1.5` and `1.6` image tags stay on their respective release series; switch
-explicitly to `1.7.0` or `1.7` to follow the new series.
+explicitly to `1.7.1` or `1.7` to follow the new series.
 For multi-resource discovery, grant the app identity Reader on the configured
 resource groups while keeping inference permissions scoped to the intended
 accounts. Refresh deployments, explicitly enable the desired targets and wait
@@ -1171,7 +1180,7 @@ question association. See [Sending a previous question again](#sending-a-previou
    database, any journal/WAL files, stored configuration and file ownership.
    Do not remove the volume or run `docker compose down -v`.
 2. **Pin the image in the existing stack** to
-   `ghcr.io/daknoblo/ai-ui:1.7.0`, keeping the same persistent volume, ports and
+   `ghcr.io/daknoblo/ai-ui:1.7.1`, keeping the same persistent volume, ports and
    environment settings. The `1.7` tag follows releases in this minor series;
    an exact version or digest is preferable when upgrades must be controlled.
 3. **Review the configuration changes below**, then recreate the ai-ui service.

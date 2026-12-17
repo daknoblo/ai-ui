@@ -119,8 +119,8 @@ func TestResponsesAndVisionUseIndependentImmutablePools(t *testing.T) {
 		_, _ = io.WriteString(w, "data: {\"type\":\"response.completed\",\"response\":{\"status\":\"completed\",\"output\":[]}}\n\n") // Local SSE fixture.
 	})
 	root := store.FoundryStatus().Catalog
-	root.Deployments[0].ModelName = "gpt-6-astra"
-	root.Accounts[0].Deployments[0].ModelName = "gpt-6-astra"
+	root.Deployments[0].ModelName = "gpt-6.3-astra"
+	root.Accounts[0].Deployments[0].ModelName = "gpt-6.3-astra"
 	if err := store.SetCatalog(root); err != nil {
 		t.Fatal(err)
 	}

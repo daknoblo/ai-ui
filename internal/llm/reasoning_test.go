@@ -21,6 +21,8 @@ func TestReasoningEfforts(t *testing.T) {
 		{"gpt-5.6-sol", effortsGPT51},   //
 		{"gpt-6-astra", effortsGPT6},    //
 		{"gpt-6.2-astra", effortsGPT6},
+		{"gpt-6.3-astra", effortsGPT6},
+		{"prod-gpt-6.3-astra", effortsGPT6},
 		{"prod-gpt-6.2-astra", effortsGPT6},
 		{"gpt-5.1-chat", nil},                // chat tuned: answers without reasoning
 		{"gpt-chat-latest", nil},             //
@@ -76,6 +78,9 @@ func TestNormalizeReasoningEffort(t *testing.T) {
 		{"gpt-6.2-astra", "none", ReasoningAuto},
 		{"gpt-6.2-astra", "minimal", ReasoningAuto},
 		{"gpt-6.2-astra", "xhigh", "xhigh"},
+		{"gpt-6.3-astra", "none", ReasoningAuto},
+		{"gpt-6.3-astra", "minimal", ReasoningAuto},
+		{"gpt-6.3-astra", "high", "high"},
 		{"gpt-4.1", "high", ReasoningAuto},
 		{"gpt-5.1", "", ReasoningAuto},
 	}

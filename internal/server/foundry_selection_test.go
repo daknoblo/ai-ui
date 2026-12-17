@@ -19,6 +19,7 @@ func TestFoundryCurrentModelsAreSelectableAndSaved(t *testing.T) {
 			for _, model := range []struct{ name, format, version string }{
 				{"gpt-5.6-sol", "OpenAI", "2026-07-09"},
 				{"gpt-6-astra", "OpenAI", "2026-09-03"},
+				{"gpt-6.3-astra", "OpenAI", "2026-12-11"},
 				{"gpt-chat-latest", "OpenAI", "2026-06-24"},
 				{"grok-4.3", "xAI", "1"},
 				{"model-router", "OpenAI", "2025-11-18"},
@@ -34,14 +35,14 @@ func TestFoundryCurrentModelsAreSelectableAndSaved(t *testing.T) {
 				t.Fatalf("refresh status=%d inference=%d", response.Code, calls.Load())
 			}
 			view := srv.foundryData(t.Context())
-			wantChats := []string{"gpt-5.6-sol", "gpt-6-astra", "gpt-chat-latest", "grok-4.3", "model-router"}
+			wantChats := []string{"gpt-5.6-sol", "gpt-6-astra", "gpt-6.3-astra", "gpt-chat-latest", "grok-4.3", "model-router"}
 			if actual := choiceNames(view.ChatChoices); !slices.Equal(actual, wantChats) {
 				t.Fatalf("chat choices = %v, want %v", actual, wantChats)
 			}
 			if actual := choiceNames(view.EmbeddingChoices); !slices.Equal(actual, []string{"text-embedding-3-large"}) {
 				t.Fatalf("embedding choices = %v", actual)
 			}
-			if actual := choiceNames(view.VisionChoices); !slices.Equal(actual, []string{"gpt-5.6-sol", "gpt-6-astra"}) {
+			if actual := choiceNames(view.VisionChoices); !slices.Equal(actual, []string{"gpt-5.6-sol", "gpt-6-astra", "gpt-6.3-astra"}) {
 				t.Fatalf("vision choices = %v", actual)
 			}
 			if len(view.ImageChoices) != 0 || view.ChatFilterActive || view.ImageFilterActive {
@@ -56,11 +57,11 @@ func TestFoundryCurrentModelsAreSelectableAndSaved(t *testing.T) {
 				}
 				saved := postFoundryForm(handler, "/config", url.Values{
 					"language": {language}, "chat_deployment": {name},
-					"embedding_deployment": {"text-embedding-3-large"}, "vision_deployment": {"gpt-5.6-sol"},
+					"embedding_deployment": {"text-embedding-3-large"}, "vision_deployment": {"gpt-6.3-astra"},
 				})
 				cfg := srv.cfg.Get()
 				if saved.Code != http.StatusOK || cfg.ChatDeployment != name ||
-					cfg.ChatModel != name || cfg.EmbeddingDeployment != "text-embedding-3-large" {
+					cfg.ChatModel != name || cfg.EmbeddingDeployment != "text-embedding-3-large" || cfg.VisionDeployment != "gpt-6.3-astra" {
 					t.Fatalf("model %s was not saved: status=%d config=%+v", name, saved.Code, cfg)
 				}
 			}

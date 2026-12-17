@@ -65,7 +65,7 @@ func TestResponsesToolCallPreservesStatelessContext(t *testing.T) {
 
 func TestResponsesRoutingByCanonicalModel(t *testing.T) {
 	client, store := identityClient(t, "https://test.openai.azure.com")
-	for _, model := range []string{"gpt-6-astra", "gpt-6.2-astra", "gpt-5.6-sol", "gpt-4o"} {
+	for _, model := range []string{"gpt-6-astra", "gpt-6.2-astra", "gpt-6.3-astra", "gpt-5.6-sol", "gpt-4o"} {
 		snapshot := store.FoundryStatus().Catalog
 		snapshot.Deployments = append(snapshot.Deployments, foundry.Deployment{
 			Name: model + "-alias", ModelName: model, ModelFormat: "OpenAI", ProvisioningState: "Succeeded",

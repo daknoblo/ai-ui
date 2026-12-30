@@ -7,7 +7,7 @@ require (
 	github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0
 	github.com/go-chi/chi/v5 v5.5.0
 	github.com/ledongthuc/pdf v0.0.0-20261020125853-5e46805f718e
-	github.com/yuin/goldmark v1.8.7
+	github.com/yuin/goldmark v1.8.8
 	modernc.org/sqlite v1.64.0
 )
 
